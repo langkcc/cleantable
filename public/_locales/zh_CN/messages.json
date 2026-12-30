@@ -1,0 +1,124 @@
+{
+  "extName": {
+    "message": "CleanTable — 网页表格一键导出干净 CSV / TSV",
+    "description": "Chrome 商店与工具栏显示的扩展名称"
+  },
+  "extDescription": {
+    "message": "纯本地离线将网页表格导出为干净 CSV 与 TSV。默认 UTF-8 BOM 防乱码、展开合并单元格、保护前导零，零上传零追踪。",
+    "description": "Chrome 商店简短描述（<=132 字符）"
+  },
+  "actionTitle": {
+    "message": "CleanTable — 一键导出网页表格为 CSV / TSV",
+    "description": "工具栏图标悬浮提示"
+  },
+  "tagline": {
+    "message": "本地表格导出 · 100% 离线运行",
+    "description": "弹窗顶部副标题"
+  },
+  "protectLeadingZeros": {
+    "message": "保护前导零（邮编/SKU/长数字）",
+    "description": "前导零保护开关标签"
+  },
+  "scanningPage": {
+    "message": "正在扫描当前页面表格…",
+    "description": "扫描中提示"
+  },
+  "tableCountSingle": {
+    "message": "检测到 1 个表格",
+    "description": "仅检测到 1 个表格时的计数"
+  },
+  "tableCountPlural": {
+    "message": "检测到 $COUNT$ 个表格",
+    "description": "检测到 0 个或多个表格时的计数",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "noTablesTitle": {
+    "message": "当前页面未检测到表格",
+    "description": "空态标题"
+  },
+  "noTablesHint": {
+    "message": "CleanTable 支持识别标准 HTML <table> 及 ARIA grid/table 数据网格。",
+    "description": "空态说明"
+  },
+  "tableDims": {
+    "message": "$ROWS$ 行 × $COLS$ 列",
+    "description": "表格行列尺寸显示",
+    "placeholders": {
+      "rows": {
+        "content": "$1",
+        "example": "12"
+      },
+      "cols": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "noHeaders": {
+    "message": "无表头文本",
+    "description": "无表头预览时的占位文案"
+  },
+  "copyTsv": {
+    "message": "复制 TSV",
+    "description": "复制 TSV 按钮"
+  },
+  "copied": {
+    "message": "已复制！",
+    "description": "复制成功反馈"
+  },
+  "copyFailed": {
+    "message": "复制失败",
+    "description": "复制失败反馈"
+  },
+  "exportCsv": {
+    "message": "导出 CSV",
+    "description": "导出 CSV 按钮"
+  },
+  "exported": {
+    "message": "已导出！",
+    "description": "导出成功反馈"
+  },
+  "exportFailed": {
+    "message": "导出失败",
+    "description": "导出失败反馈"
+  },
+  "restrictedTitle": {
+    "message": "CleanTable 无法在此页面运行",
+    "description": "受限页面标题"
+  },
+  "restrictedHint": {
+    "message": "浏览器内置页面与 Chrome 应用商店受系统保护。请打开任意普通网页后再点击 CleanTable 图标。",
+    "description": "受限页面提示"
+  },
+  "scanErrorTitle": {
+    "message": "无法扫描当前页面",
+    "description": "扫描报错标题"
+  },
+  "scanErrorHintWithMsg": {
+    "message": "页面可能仍在加载或限制了扩展访问。（$DETAIL$）",
+    "description": "带具体错误信息的提示",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "Cannot access contents of url"
+      }
+    }
+  },
+  "scanErrorHint": {
+    "message": "页面可能仍在加载或限制了扩展访问，请刷新页面后重试。",
+    "description": "通用扫描错误提示"
+  },
+  "proQuestion": {
+    "message": "需要原生 .xlsx 或虚拟滚动（AG Grid / Notion）全量导出？",
+    "description": "底部 Pro 探针提问"
+  },
+  "proCta": {
+    "message": "Pro 早鸟版 ($15) →",
+    "description": "底部 Pro 探针链接"
+  }
+}

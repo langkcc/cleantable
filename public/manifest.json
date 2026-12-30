@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "CleanTable — Web Table to Clean CSV & TSV",
+  "default_locale": "en",
+  "name": "__MSG_extName__",
   "version": "0.1.0",
-  "description": "Export web tables to clean CSV & TSV locally. UTF-8 BOM, merged cells, leading zeros safe. 100% private, works offline.",
+  "description": "__MSG_extDescription__",
   "permissions": ["activeTab", "scripting"],
   "action": {
-    "default_title": "CleanTable — Export tables to CSV / TSV",
+    "default_title": "__MSG_actionTitle__",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

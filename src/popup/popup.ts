@@ -1,6 +1,7 @@
 import './popup.css';
 import { toCsv, toTsv } from '../core/serialize';
 import type { ExtractedTable, ScannedTableSummary } from '../core/types';
+import { applyStaticI18n, t } from './i18n';
 
 export const PRO_WAITLIST_URL = 'https://cleantable.gumroad.com/l/pro-early-bird';
 const PREFS_KEY = 'cleantable.protectLeadingZeros';
@@ -23,6 +24,7 @@ const proLinkEl = document.getElementById('pro-link') as HTMLAnchorElement;
 
 let popupPort: chrome.runtime.Port | null = null;
 
+applyStaticI18n();
 proLinkEl.href = PRO_WAITLIST_URL;
 
 function loadPref(): boolean {
@@ -185,13 +187,15 @@ function flashDone(button: HTMLButtonElement, label: string, duration = 1600): v
 function renderTables(tabId: number, tables: ScannedTableSummary[]): void {
   listEl.replaceChildren();
   countEl.textContent =
-    tables.length === 1 ? '1 table found' : `${tables.length} tables found`;
+    tables.length === 1
+      ? t('tableCountSingle', undefined, '1 table found')
+      : t('tableCountPlural', [String(tables.length)], `${tables.length} tables found`);
 
   if (tables.length === 0) {
     listEl.hidden = true;
     showStatus(
-      'No tables found on this page',
-      'CleanTable detects HTML <table> and ARIA grid/table elements.',
+      t('noTablesTitle', undefined, 'No tables found on this page'),
+      t('noTablesHint', undefined, 'CleanTable detects HTML <table> and ARIA grid/table elements.'),
     );
     return;
   }
@@ -219,7 +223,11 @@ function renderTables(tabId: number, tables: ScannedTableSummary[]): void {
 
     const dims = document.createElement('span');
     dims.className = 'dims';
-    dims.textContent = `${table.rowCount} rows × ${table.colCount} cols`;
+    dims.textContent = t(
+      'tableDims',
+      [String(table.rowCount), String(table.colCount)],
+      `${table.rowCount} rows × ${table.colCount} cols`,
+    );
     top.appendChild(dims);
 
     item.appendChild(top);
@@ -231,7 +239,7 @@ function renderTables(tabId: number, tables: ScannedTableSummary[]): void {
     } else {
       const placeholder = document.createElement('span');
       placeholder.className = 'no-headers';
-      placeholder.textContent = 'No header text';
+      placeholder.textContent = t('noHeaders', undefined, 'No header text');
       headers.appendChild(placeholder);
     }
     headers.title = table.previewHeaders.join(' · ');
@@ -240,39 +248,43 @@ function renderTables(tabId: number, tables: ScannedTableSummary[]): void {
     const actions = document.createElement('div');
     actions.className = 'actions';
 
+    const copyLabel = t('copyTsv', undefined, 'Copy TSV');
     const copyBtn = document.createElement('button');
     copyBtn.type = 'button';
     copyBtn.className = 'btn btn-primary';
-    copyBtn.textContent = 'Copy TSV';
-    copyBtn.dataset.label = 'Copy TSV';
+    copyBtn.textContent = copyLabel;
+    copyBtn.dataset.label = copyLabel;
     copyBtn.addEventListener('click', async () => {
       copyBtn.disabled = true;
       try {
         const rows = await extractTab(tabId, table.id);
+        if (rows.length === 0) throw new Error('Empty table');
         await copyText(toTsv(rows));
-        flashDone(copyBtn, 'Copied!');
+        flashDone(copyBtn, t('copied', undefined, 'Copied!'));
       } catch {
-        flashDone(copyBtn, 'Copy failed', 1800);
+        flashDone(copyBtn, t('copyFailed', undefined, 'Copy failed'), 1800);
       } finally {
         copyBtn.disabled = false;
       }
     });
     actions.appendChild(copyBtn);
 
+    const exportLabel = t('exportCsv', undefined, 'Export CSV');
     const exportBtn = document.createElement('button');
     exportBtn.type = 'button';
     exportBtn.className = 'btn';
-    exportBtn.textContent = 'Export CSV';
-    exportBtn.dataset.label = 'Export CSV';
+    exportBtn.textContent = exportLabel;
+    exportBtn.dataset.label = exportLabel;
     exportBtn.addEventListener('click', async () => {
       exportBtn.disabled = true;
       try {
         const rows = await extractTab(tabId, table.id);
+        if (rows.length === 0) throw new Error('Empty table');
         const csv = toCsv(rows, { protectLeadingZeros: protectZerosEl.checked });
         downloadCsv(`cleantable-table-${table.id + 1}.csv`, csv);
-        flashDone(exportBtn, 'Exported!');
+        flashDone(exportBtn, t('exported', undefined, 'Exported!'));
       } catch {
-        flashDone(exportBtn, 'Export failed', 1800);
+        flashDone(exportBtn, t('exportFailed', undefined, 'Export failed'), 1800);
       } finally {
         exportBtn.disabled = false;
       }
@@ -298,14 +310,18 @@ async function init(): Promise<void> {
     if (!tab?.id || isRestrictedUrl(tab.url)) {
       countEl.textContent = '';
       showStatus(
-        'CleanTable cannot run on this page',
-        'Browser internal pages and the Chrome Web Store are protected. Open any regular website and click the CleanTable icon again.',
+        t('restrictedTitle', undefined, 'CleanTable cannot run on this page'),
+        t(
+          'restrictedHint',
+          undefined,
+          'Browser internal pages and the Chrome Web Store are protected. Open any regular website and click the CleanTable icon again.',
+        ),
         { warn: true },
       );
       return;
     }
 
-    showStatus('Scanning this page…', undefined, { loading: true });
+    showStatus(t('scanningPage', undefined, 'Scanning this page…'), undefined, { loading: true });
     const tables = await scanTab(tab.id);
     renderTables(tab.id, tables);
     try {
@@ -323,10 +339,18 @@ async function init(): Promise<void> {
     countEl.textContent = '';
     const message = error instanceof Error ? error.message : '';
     showStatus(
-      'Unable to scan this page',
+      t('scanErrorTitle', undefined, 'Unable to scan this page'),
       message
-        ? `The page may still be loading or restricts extensions. (${message})`
-        : 'The page may still be loading or restricts extensions. Try reloading it and clicking CleanTable again.',
+        ? t(
+            'scanErrorHintWithMsg',
+            [message],
+            `The page may still be loading or restricts extensions. (${message})`,
+          )
+        : t(
+            'scanErrorHint',
+            undefined,
+            'The page may still be loading or restricts extensions. Try reloading it and clicking CleanTable again.',
+          ),
       { warn: true },
     );
   }

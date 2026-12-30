@@ -1,0 +1,124 @@
+{
+  "extName": {
+    "message": "CleanTable — Web Table to Clean CSV & TSV",
+    "description": "Extension name shown in Chrome Web Store and toolbar"
+  },
+  "extDescription": {
+    "message": "Export web tables to clean CSV & TSV locally. UTF-8 BOM, merged cells, leading zeros safe. 100% private, works offline.",
+    "description": "Short description (<=132 chars) for Chrome Web Store"
+  },
+  "actionTitle": {
+    "message": "CleanTable — Export tables to CSV / TSV",
+    "description": "Toolbar icon tooltip"
+  },
+  "tagline": {
+    "message": "Local table export · 100% offline",
+    "description": "Header subtitle in popup"
+  },
+  "protectLeadingZeros": {
+    "message": "Protect Leading Zeros",
+    "description": "Checkbox label for leading-zero protection"
+  },
+  "scanningPage": {
+    "message": "Scanning this page…",
+    "description": "Loading status while scanning tables"
+  },
+  "tableCountSingle": {
+    "message": "1 table found",
+    "description": "Count badge when exactly one table is found"
+  },
+  "tableCountPlural": {
+    "message": "$COUNT$ tables found",
+    "description": "Count badge when zero or multiple tables are found",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "noTablesTitle": {
+    "message": "No tables found on this page",
+    "description": "Empty state title"
+  },
+  "noTablesHint": {
+    "message": "CleanTable detects HTML <table> and ARIA grid/table elements.",
+    "description": "Empty state hint"
+  },
+  "tableDims": {
+    "message": "$ROWS$ rows × $COLS$ cols",
+    "description": "Table dimensions label",
+    "placeholders": {
+      "rows": {
+        "content": "$1",
+        "example": "12"
+      },
+      "cols": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "noHeaders": {
+    "message": "No header text",
+    "description": "Fallback when table has no preview header text"
+  },
+  "copyTsv": {
+    "message": "Copy TSV",
+    "description": "Copy TSV button label"
+  },
+  "copied": {
+    "message": "Copied!",
+    "description": "Button feedback after copying"
+  },
+  "copyFailed": {
+    "message": "Copy failed",
+    "description": "Button feedback when copying fails"
+  },
+  "exportCsv": {
+    "message": "Export CSV",
+    "description": "Export CSV button label"
+  },
+  "exported": {
+    "message": "Exported!",
+    "description": "Button feedback after exporting CSV"
+  },
+  "exportFailed": {
+    "message": "Export failed",
+    "description": "Button feedback when exporting fails"
+  },
+  "restrictedTitle": {
+    "message": "CleanTable cannot run on this page",
+    "description": "Title shown on restricted browser pages"
+  },
+  "restrictedHint": {
+    "message": "Browser internal pages and the Chrome Web Store are protected. Open any regular website and click the CleanTable icon again.",
+    "description": "Hint shown on restricted browser pages"
+  },
+  "scanErrorTitle": {
+    "message": "Unable to scan this page",
+    "description": "Title shown when scanning fails"
+  },
+  "scanErrorHintWithMsg": {
+    "message": "The page may still be loading or restricts extensions. ($DETAIL$)",
+    "description": "Error hint with detail message",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "Cannot access contents of url"
+      }
+    }
+  },
+  "scanErrorHint": {
+    "message": "The page may still be loading or restricts extensions. Try reloading it and clicking CleanTable again.",
+    "description": "Generic error hint"
+  },
+  "proQuestion": {
+    "message": "Need .xlsx or Virtual Scroll (AG Grid / Notion)?",
+    "description": "Footer Pro probe question"
+  },
+  "proCta": {
+    "message": "Pro Early Bird ($15) →",
+    "description": "Footer Pro probe link text"
+  }
+}

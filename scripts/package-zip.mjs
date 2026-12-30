@@ -10,7 +10,14 @@ const distDir = resolve(rootDir, 'dist');
 const releasesDir = resolve(rootDir, 'releases');
 const zipPath = resolve(releasesDir, 'cleantable-v0.1.0.zip');
 
-const REQUIRED_ENTRIES = ['manifest.json', 'popup.html', 'scanner.js', 'icons/icon128.png'];
+const REQUIRED_ENTRIES = [
+  'manifest.json',
+  'popup.html',
+  'scanner.js',
+  'icons/icon128.png',
+  '_locales/en/messages.json',
+  '_locales/zh_CN/messages.json',
+];
 const FORBIDDEN_PATTERNS = [
   /\.(ts|tsx|map)$/i,
   /(^|\/)src\//,
@@ -203,6 +210,7 @@ if (JSON.stringify(manifest.permissions) !== JSON.stringify(['activeTab', 'scrip
 if ('host_permissions' in manifest) fail('archive manifest declares host_permissions.');
 if (manifest.action?.default_popup !== 'popup.html') fail('manifest action.default_popup must be popup.html.');
 if (!manifest.manifest_version || manifest.manifest_version !== 3) fail('manifest_version must be 3.');
+if (manifest.default_locale !== 'en') fail(`manifest default_locale must be "en", got ${JSON.stringify(manifest.default_locale)}`);
 
 const scanner = entries.get('scanner.js').toString('utf8');
 if (/^\s*(import|export)\s/m.test(scanner) || /\bimport\s*\(/.test(scanner)) {

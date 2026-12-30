@@ -16,14 +16,14 @@
         </div>
         <div class="brand-text">
           <h1>CleanTable</h1>
-          <p class="tagline">Local table export · 100% offline</p>
+          <p class="tagline" data-i18n="tagline">Local table export · 100% offline</p>
         </div>
       </header>
 
       <div class="toolbar">
         <label class="toggle" for="protect-zeros">
           <input type="checkbox" id="protect-zeros" checked />
-          <span>Protect Leading Zeros</span>
+          <span data-i18n="protectLeadingZeros">Protect Leading Zeros</span>
         </label>
         <span id="table-count" class="count"></span>
       </div>
@@ -31,14 +31,14 @@
       <main id="content" class="content">
         <div id="status" class="status" role="status">
           <div class="spinner" aria-hidden="true"></div>
-          <p>Scanning this page…</p>
+          <p data-i18n="scanningPage">Scanning this page…</p>
         </div>
         <ul id="table-list" class="table-list" hidden></ul>
       </main>
 
       <footer class="footer">
-        <span class="pro-question">Need .xlsx or Virtual Scroll (AG Grid / Notion)?</span>
-        <a id="pro-link" class="pro-link" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="pro-question" data-i18n="proQuestion">Need .xlsx or Virtual Scroll (AG Grid / Notion)?</span>
+        <a id="pro-link" class="pro-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="proCta">
           Pro Early Bird ($15) →
         </a>
       </footer>

@@ -7,7 +7,7 @@
   `Export web tables to clean CSV & TSV locally. UTF-8 BOM, merged cells, leading zeros safe. 100% private, works offline.`
   (119 characters)
 - **Category**: Productivity → Tools
-- **Language**: English
+- **Languages**: English (`en`, default) + Simplified Chinese (`zh_CN`)
 - **Version**: 0.1.0
 - **Permissions**: `activeTab`, `scripting` (no host permissions, no storage, no network)
 
@@ -81,3 +81,40 @@ Need native `.xlsx` export, virtual-scroll grids (AG Grid, Notion, Airtable) or 
 - Data sale/transfer for purposes unrelated to the single purpose? **No.**
 - Certify data usage complies with the Developer Program Policies? **Yes.**
 - Single purpose statement: **Convert tables on the active web page into clean CSV/TSV for local copy or download.**
+
+
+---
+
+## 简体中文商店文案（Chrome Web Store `zh_CN` 多语言页签）
+
+- **名称**：CleanTable — 网页表格一键导出干净 CSV / TSV
+- **简短描述（≤132 字符）**：
+  `纯本地离线将网页表格导出为干净 CSV 与 TSV。默认 UTF-8 BOM 防乱码、展开合并单元格、保护前导零，零上传零追踪。`
+  （57 字符）
+
+### 完整描述（中文 ASO 优化）
+
+**一键把任意网页表格干净复制到 Excel 或在线表格——100% 纯本地运行，零上传、零追踪。**
+
+CleanTable 是一款隐私优先的 Chrome 扩展，可将网页中的标准 HTML 表格和现代 ARIA 数据网格一键转为整齐的 TSV 与 CSV。无需注册账号、不经过任何服务器，仅在你点击图标时运行。
+
+**为什么选择 CleanTable？**
+
+- **Excel 打开不乱码** — 导出 CSV 默认自带 UTF-8 BOM，中文、日韩文、重音符号与 Emoji 直接双击打开即可正常显示。
+- **自动展开合并单元格** — 精准展开 `colspan` 与 `rowspan` 并对齐矩形行列，彻底解决多级表头错位问题。
+- **嵌套表格自动隔离** — 单元格里嵌套的子表格不会污染父表行数据。
+- **保护前导零与长数字** — 自动为邮编（如 `01234`）、编号（如 `007`）及 12 位以上纯数字（如订单号、追踪号）封装 Excel 原生文本公式 `="01234"`，防止丢零或变成科学计数法；同时不会误伤普通小数（`0.25`）与短整数（`123`）。
+- **复制 TSV 或导出 CSV** — 支持一键复制 TSV 直接粘贴到 Excel / 飞书表格 / Google Sheets，或导出严格符合 RFC 4180 转义规范的 `.csv` 文件。
+- **同时支持 HTML 表格与 ARIA 网格** — 识别传统 `<table>` 与现代 Web 应用中的 `role="grid"` / `role="table"`。
+- **悬浮实时高亮** — 鼠标移到弹窗列表项即可在原网页精准框选目标表格，且不修改原网页任何样式。
+- **极简权限，安全透明** — 仅申请 `activeTab` 与 `scripting` 两项最小权限，绝不读取浏览历史或后台运行。
+
+**使用方法**
+
+1. 打开包含表格的任意网页。
+2. 点击浏览器工具栏的 CleanTable 图标。
+3. 鼠标悬停预览高亮表格，点击 **复制 TSV** 或 **导出 CSV** 即可。
+
+**即将推出的 CleanTable Pro**
+
+需要原生 `.xlsx` 导出、AG Grid / Notion 等虚拟滚动表格全量抓取？可在插件弹窗底部点击入口加入 Pro 早鸟版（$15 一次性买断，无订阅）。
