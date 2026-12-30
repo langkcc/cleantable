@@ -1,0 +1,13 @@
+node_modules/
+dist/
+releases/
+.DS_Store
+*.log
+
+# Internal AI/planning files (never commit to public git repo)
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.agents/
+.catalog/
+开发规划/
