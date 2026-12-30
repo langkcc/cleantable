@@ -8,7 +8,18 @@ import { fileURLToPath } from 'node:url';
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = resolve(rootDir, 'dist');
 const releasesDir = resolve(rootDir, 'releases');
-const zipPath = resolve(releasesDir, 'cleantable-v0.1.0.zip');
+const chromeEdgeZipPath = resolve(releasesDir, 'cleantable-v0.1.0.zip');
+const firefoxZipPath = resolve(releasesDir, 'cleantable-v0.1.0-firefox.zip');
+
+const FIREFOX_GECKO_SETTINGS = {
+  gecko: {
+    id: 'cleantable@cleantable.app',
+    strict_min_version: '109.0',
+    data_collection_permissions: {
+      required: ['none'],
+    },
+  },
+};
 
 const REQUIRED_ENTRIES = [
   'manifest.json',
@@ -186,36 +197,61 @@ for (const key of ['optional_permissions', 'optional_host_permissions']) {
   if (key in manifestDisk) fail(`manifest must not declare ${key}.`);
 }
 
-const zipBuffer = buildZip(distFiles);
-mkdirSync(releasesDir, { recursive: true });
-writeFileSync(zipPath, zipBuffer);
+function verifyAndWritePackage(label, targetPath, files, expectFirefox) {
+  const zipBuffer = buildZip(files);
+  mkdirSync(releasesDir, { recursive: true });
+  writeFileSync(targetPath, zipBuffer);
 
-// Post-flight verification: unpack the written archive and re-check everything.
-const entries = readZip(readFileSync(zipPath));
-const names = [...entries.keys()];
+  const entries = readZip(readFileSync(targetPath));
+  const names = [...entries.keys()];
 
-for (const required of REQUIRED_ENTRIES) {
-  if (!entries.has(required)) fail(`zip missing required entry: ${required}`);
-}
-for (const name of names) {
-  for (const pattern of FORBIDDEN_PATTERNS) {
-    if (pattern.test(name)) fail(`zip contains forbidden file: ${name}`);
+  for (const required of REQUIRED_ENTRIES) {
+    if (!entries.has(required)) fail(`[${label}] zip missing required entry: ${required}`);
   }
+  for (const name of names) {
+    for (const pattern of FORBIDDEN_PATTERNS) {
+      if (pattern.test(name)) fail(`[${label}] zip contains forbidden file: ${name}`);
+    }
+  }
+
+  const manifest = JSON.parse(entries.get('manifest.json').toString('utf8'));
+  if (JSON.stringify(manifest.permissions) !== JSON.stringify(['activeTab', 'scripting'])) {
+    fail(`[${label}] archive manifest permissions invalid: ${JSON.stringify(manifest.permissions)}`);
+  }
+  if ('host_permissions' in manifest) fail(`[${label}] archive manifest declares host_permissions.`);
+  if (manifest.action?.default_popup !== 'popup.html') fail(`[${label}] manifest action.default_popup must be popup.html.`);
+  if (!manifest.manifest_version || manifest.manifest_version !== 3) fail(`[${label}] manifest_version must be 3.`);
+  if (manifest.default_locale !== 'en') {
+    fail(`[${label}] manifest default_locale must be "en", got ${JSON.stringify(manifest.default_locale)}`);
+  }
+  if (expectFirefox) {
+    if (!manifest.browser_specific_settings?.gecko?.id) {
+      fail(`[${label}] Firefox manifest missing browser_specific_settings.gecko.id`);
+    }
+  } else if ('browser_specific_settings' in manifest) {
+    fail(`[${label}] Chrome/Edge manifest should not include browser_specific_settings`);
+  }
+
+  const scanner = entries.get('scanner.js').toString('utf8');
+  if (/^\s*(import|export)\s/m.test(scanner) || /\bimport\s*\(/.test(scanner)) {
+    fail(`[${label}] scanner.js contains ES module syntax and cannot be injected as a classic script.`);
+  }
+
+  console.log(`[package:${label}] OK -> ${relative(rootDir, targetPath)} (${zipBuffer.length} bytes, ${names.length} files)`);
+  for (const name of names) console.log(`  - ${name} (${entries.get(name).length} bytes)`);
 }
 
-const manifest = JSON.parse(entries.get('manifest.json').toString('utf8'));
-if (JSON.stringify(manifest.permissions) !== JSON.stringify(['activeTab', 'scripting'])) {
-  fail(`archive manifest permissions invalid: ${JSON.stringify(manifest.permissions)}`);
-}
-if ('host_permissions' in manifest) fail('archive manifest declares host_permissions.');
-if (manifest.action?.default_popup !== 'popup.html') fail('manifest action.default_popup must be popup.html.');
-if (!manifest.manifest_version || manifest.manifest_version !== 3) fail('manifest_version must be 3.');
-if (manifest.default_locale !== 'en') fail(`manifest default_locale must be "en", got ${JSON.stringify(manifest.default_locale)}`);
+// 1. Chrome Web Store + Microsoft Edge Add-ons package (pure Chromium MV3)
+verifyAndWritePackage('chrome-edge', chromeEdgeZipPath, distFiles, false);
 
-const scanner = entries.get('scanner.js').toString('utf8');
-if (/^\s*(import|export)\s/m.test(scanner) || /\bimport\s*\(/.test(scanner)) {
-  fail('scanner.js contains ES module syntax and cannot be injected as a classic script.');
-}
-
-console.log(`[package] OK -> ${relative(rootDir, zipPath)} (${zipBuffer.length} bytes, ${names.length} files)`);
-for (const name of names) console.log(`  - ${name} (${entries.get(name).length} bytes)`);
+// 2. Firefox Add-ons (AMO) package (injects browser_specific_settings.gecko)
+const firefoxManifest = {
+  ...manifestDisk,
+  browser_specific_settings: FIREFOX_GECKO_SETTINGS,
+};
+const firefoxFiles = distFiles.map((file) =>
+  file.name === 'manifest.json'
+    ? { name: file.name, data: Buffer.from(`${JSON.stringify(firefoxManifest, null, 2)}\n`, 'utf8') }
+    : file,
+);
+verifyAndWritePackage('firefox', firefoxZipPath, firefoxFiles, true);

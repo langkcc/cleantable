@@ -1,20 +1,12 @@
 import './popup.css';
 import { toCsv, toTsv } from '../core/serialize';
 import type { ExtractedTable, ScannedTableSummary } from '../core/types';
+import { isRestrictedUrl } from '../core/url';
 import { applyStaticI18n, t } from './i18n';
 
+export { isRestrictedUrl };
 export const PRO_WAITLIST_URL = 'https://cleantable.gumroad.com/l/pro-early-bird';
 const PREFS_KEY = 'cleantable.protectLeadingZeros';
-const RESTRICTED_PROTOCOLS = new Set([
-  'chrome:',
-  'edge:',
-  'chrome-extension:',
-  'moz-extension:',
-  'about:',
-  'devtools:',
-  'view-source:',
-  'opera:',
-]);
 
 const statusEl = document.getElementById('status') as HTMLDivElement;
 const listEl = document.getElementById('table-list') as HTMLUListElement;
@@ -81,26 +73,6 @@ function showStatus(
 function hideStatus(): void {
   statusEl.hidden = true;
   statusEl.replaceChildren();
-}
-
-export function isRestrictedUrl(url: string | undefined): boolean {
-  if (!url) return true;
-  try {
-    const parsed = new URL(url);
-    if (RESTRICTED_PROTOCOLS.has(parsed.protocol)) return true;
-    const host = parsed.hostname.toLowerCase();
-    if (
-      parsed.protocol === 'https:' &&
-      (host === 'chrome.google.com' || host === 'chromewebstore.google.com') &&
-      parsed.pathname.startsWith('/webstore')
-    ) {
-      return true;
-    }
-    if (host === 'chromewebstore.google.com') return true;
-  } catch {
-    return true;
-  }
-  return false;
 }
 
 async function copyText(text: string): Promise<void> {

@@ -118,3 +118,18 @@ CleanTable 是一款隐私优先的 Chrome 扩展，可将网页中的标准 HTM
 **即将推出的 CleanTable Pro**
 
 需要原生 `.xlsx` 导出、AG Grid / Notion 等虚拟滚动表格全量抓取？可在插件弹窗底部点击入口加入 Pro 早鸟版（$15 一次性买断，无订阅）。
+
+
+---
+
+## Microsoft Edge Add-ons 与 Firefox AMO（免费 0 元上架速查）
+
+### 1. Microsoft Edge Add-ons（$0 免费）
+- **开发者后台**：`https://partner.microsoft.com/dashboard/microsoftedge`（用微软账号免费注册，无需 $5 费用）
+- **上传包**：直接使用 `releases/cleantable-v0.1.0.zip`（与 Chrome Web Store 100% 通用）
+- **文案与隐私**：直接复用上方英文与简体中文文案、`public/icons/icon128.png` 及 `store/privacy-policy.html` 托管链接。
+
+### 2. Firefox Add-ons / AMO（$0 免费）
+- **开发者后台**：`https://addons.mozilla.org/developers/`（免费注册）
+- **上传包**：使用专用包 `releases/cleantable-v0.1.0-firefox.zip`（已自动注入 `browser_specific_settings.gecko`，含扩展 ID `cleantable@cleantable.app`、`strict_min_version: 109.0` 及 `data_collection_permissions: { required: ["none"] }` 零数据收集声明）
+- **源码审核提示**：因本项目使用 Vite + TypeScript 构建，AMO 若询问是否包含压缩/转译代码，勾选 **Yes** 并附上源码压缩包（不含 `node_modules`/`dist`/`releases`）及构建命令 `npm ci && npm run package` 即可快速通过。
