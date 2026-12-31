@@ -5,7 +5,7 @@ import { isRestrictedUrl } from '../core/url';
 import { applyStaticI18n, t } from './i18n';
 
 export { isRestrictedUrl };
-export const PRO_WAITLIST_URL = 'https://cleantable.gumroad.com/l/pro-early-bird';
+export const PRO_WAITLIST_URL = 'https://langkcc.github.io/cleantable/#pro';
 const PREFS_KEY = 'cleantable.protectLeadingZeros';
 
 const statusEl = document.getElementById('status') as HTMLDivElement;

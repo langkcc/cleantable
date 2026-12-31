@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CleanTable — Export Web Tables to Clean CSV &amp; TSV</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --accent: #0d9488;
+        --accent-dark: #0f766e;
+        --accent-soft: #f0fdfa;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 48px 20px 64px; }
+      .hero {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 36px 32px;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      h1 { margin: 14px 0 10px; font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; }
+      .lead { margin: 0 0 22px; color: var(--muted); font-size: 16px; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid var(--border);
+        color: var(--text);
+        background: var(--surface);
+      }
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .btn-primary:hover { background: var(--accent-dark); }
+      .btn:hover { border-color: #cbd5e1; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-top: 22px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .card h3 { margin: 0 0 6px; font-size: 15px; }
+      .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+      .pro {
+        margin-top: 24px;
+        background: var(--surface);
+        border: 1.5px solid var(--accent);
+        border-radius: 14px;
+        padding: 28px 28px;
+      }
+      .pro h2 { margin: 8px 0 8px; font-size: 22px; }
+      .pro ul { margin: 12px 0 20px; padding-left: 20px; color: var(--muted); font-size: 14.5px; }
+      .pro li { margin-bottom: 6px; }
+      footer {
+        margin-top: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      footer a { color: var(--accent-dark); text-decoration: none; }
+      footer a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero">
+        <span class="badge">Chrome · Edge · Firefox · 100% Offline</span>
+        <h1>CleanTable</h1>
+        <p class="lead">
+          Export HTML <code>&lt;table&gt;</code> and ARIA data grids to clean CSV &amp; TSV in one click.
+          UTF-8 BOM by default, merged cells expanded, leading zeros protected — zero tracking, zero uploads.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/langkcc/cleantable" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+          <a class="btn" href="./privacy-policy.html">Privacy Policy</a>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h3>Excel-Safe UTF-8 CSV</h3>
+          <p>Includes UTF-8 BOM and strict RFC 4180 escaping so CJK, accents, quotes, and line breaks open cleanly.</p>
+        </div>
+        <div class="card">
+          <h3>Leading-Zero Protection</h3>
+          <p>Preserves ZIP codes (<code>01234</code>), SKUs (<code>007</code>), and 12+ digit IDs without breaking decimals like <code>0.25</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Minimal Permissions</h3>
+          <p>Only <code>activeTab</code> + <code>scripting</code>. Runs strictly when clicked; your data never leaves your device.</p>
+        </div>
+      </section>
+
+      <section id="pro" class="pro">
+        <span class="badge">Coming Soon · Early Bird $15 One-Time (No Subscription)</span>
+        <h2>CleanTable Pro</h2>
+        <p class="lead" style="margin-bottom: 10px;">
+          Built for analysts, ops, and engineers exporting complex enterprise dashboards every day.
+        </p>
+        <ul>
+          <li><strong>Native <code>.xlsx</code> export</strong> — typed numeric/text columns, stripped currency symbols, auto column widths.</li>
+          <li><strong>Virtual-scroll full capture</strong> — auto-scroll &amp; stitch AG Grid, MUI DataGrid, Ant Design, and Notion tables.</li>
+          <li><strong>One-time lifetime license</strong> — pay once ($15 early bird), no recurring subscription.</li>
+        </ul>
+        <div class="cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://github.com/langkcc/cleantable/issues/new?title=Pro%20Early%20Bird%20Waitlist&body=Please%20notify%20me%20when%20CleanTable%20Pro%20($15%20one-time)%20launches!%0A%0ATables/sites%20I%20export%20most%20often%3A%20"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Join Pro Early Bird Waitlist →
+          </a>
+          <a class="btn" href="https://github.com/langkcc/cleantable/issues" target="_blank" rel="noopener noreferrer">
+            Request a Feature / Report a Bug
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <span>CleanTable · 100% local browser extension</span>
+        <span>
+          <a href="./privacy-policy.html">Privacy Policy</a> ·
+          <a href="https://github.com/langkcc/cleantable" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </span>
+      </footer>
+    </main>
+  </body>
+</html>
